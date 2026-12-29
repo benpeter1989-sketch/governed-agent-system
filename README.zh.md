@@ -20,6 +20,7 @@
 需要 Python 3。在 `governed-7.9/` 目錄內：
 
 ```bash
+python3 bootstrap.py   # 首次運行：重建封印，把印出的 ROOT 雜湊留存到包外
 python3 self-test.py
 python3 registry-check.py
 python3 make.py --help
@@ -30,7 +31,7 @@ python3 make.py --help
 ## 已知限制
 
 - 這是實驗性草稿，不是成熟框架；真交付樣本仍少，判效未完成。
-- 歷史 hash、commit 和個人工作記錄已泛化或移除，因此原封存錨點不能在本草稿復算；首次使用應重新建立自己的登記表和錨點。
+- 歷史 hash、commit 和個人工作記錄已泛化或移除，因此原封存錨點不能復算；首次使用先跑 bootstrap.py 重建自己的錨點。
 - 簽名檢查只認文字格式，攔不住自審；獨立審查仍靠流程和人守。
 - 部分機制只有記錄、未落碼，見 `DECISIONS.md` 與 `TODO.md`。
 - 授權為 MIT，見 `LICENSE`。

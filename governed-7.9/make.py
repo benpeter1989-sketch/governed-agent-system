@@ -3,10 +3,10 @@
 import datetime,hashlib,os,sys
 from pathlib import Path
 H=Path(__file__).resolve().parent
-OWNERS={"專案維護者"}
+OWNERS={"owner"}
 FILES=["a-v78-revised-2026-12-24.md","a-one-page-gate-2026-12-24.md","positioning-statement-2026-12-25.md","capture-sample-list-2026-12-25.md","auto-sample-registry.md","registry-debt.md","registry-validator.py","run-regression.py","delivery-gate.py","historical-values-2026-12-25.md","waiting-board.md","make.py","expected-ids.txt","toolkit/docs-drift.py","toolkit/reviewed-check.py","toolkit/gates.py","toolkit/impact-parse.py","toolkit/case-variants.py","toolkit/local-mutation.py","APPROVAL.txt","toolkit/adr-template.md","toolkit/postmortem-template.md","toolkit/VERIFY.md","toolkit/ADR.md","assert.py","stress-source.txt","policy/reviewed-by-cutoff","policy/hash-verify-required","policy/scope-allowlist"]
 files=["judge.log","judge-3-deliveries.md","downgrade-ledger.md","d-trial-ledger.md","receiver-one-page.md","trial-observation.md","drift-history.md","evidence-baseline.txt","DECISIONS.md","exclusions.txt",".githooks/commit-msg","verify-anchor.sh","ANCHORS.md","RECORDS.md","RULES.md","TODO.md","SCOPE.md","ERRATA.md","delivery-registry.md","denominator-2026-12-28.md"]
-audit_files=["reverse-rule-table-2026-12-25.md","cross-consistency-2026-12-25.md","spec-v1-2026-12-25.md","coverage-enumeration-2026-12-25.md","self-test.py","entry-line.md","candidate-list-2026-12-24.md","delivery-checklist.md","toolkit/README.md","delivery-selfcheck.md","reviewed-baseline.txt"]
+audit_files=["reverse-rule-table-2026-12-25.md","cross-consistency-2026-12-25.md","spec-v1-2026-12-25.md","coverage-enumeration-2026-12-25.md","self-test.py","entry-line.md","candidate-list-2026-12-24.md","delivery-checklist.md","toolkit/README.md","delivery-selfcheck.md","reviewed-baseline.txt","registry-append.py","registry-check.py","bootstrap.py"]
 root_files=["MANIFEST.sha256","AUDIT-MANIFEST.sha256","ALL-FILES.sha256"]
 def _approved():
  try: a=(H/"APPROVAL.txt").read_text(encoding="utf-8").strip()

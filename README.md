@@ -30,6 +30,7 @@ The problem it addresses: AI assistants easily treat "recorded, approved, formal
 Requires Python 3. From inside `governed-7.9/`:
 
 ```bash
+python3 bootstrap.py   # first run: rebuild hash seals, copy the printed ROOT hash outside the package
 python3 self-test.py
 python3 registry-check.py
 python3 make.py --help
