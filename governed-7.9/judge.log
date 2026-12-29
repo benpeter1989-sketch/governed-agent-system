@@ -1,0 +1,13 @@
+FAIL sample2 2026-12-27
+FAIL sample3 2026-12-27
+INDETERMINATE sample5 evidence-lost
+EXCLUDED sample4 consensus-undetermined 2026-12-27
+EXCLUDED sample6 hygiene 2026-12-28 by=專案維護者 scope=delete-pyc source=self logic_reviewed=reviewer
+PASS sample7 2026-12-28T20:22 by=專案維護者 scope=delivery source=external evidence=commit:<commit>
+EXCLUDED sample7 posthoc 2026-12-28 by=專案維護者
+PASS sample8 2026-12-28T20:32 by=專案維護者 scope=delivery source=external evidence=commit:<commit>
+PASS sample9 2026-12-28T20:38 by=專案維護者 scope=delivery source=external evidence=commit:<commit>
+FAIL sample10 2026-12-28T21:01 by=專案維護者 scope=delivery source=external evidence=commit:<commit>
+FAIL sample11 2026-12-28T21:11 by=專案維護者 scope=delivery source=external evidence=commit:<commit>
+FAIL sample12 2026-12-29T01:25 by=專案維護者 scope=delivery source=external evidence=sha256:<sha256>@example-delivery.pptx logic_reviewed=reviewer
+PASS sample13 2026-12-29T01:36 by=專案維護者 scope=delivery source=external evidence=commit:<commit> logic_reviewed=reviewer@2026-12-29T01:31 coords=-sha256-<sha256>-18pages
