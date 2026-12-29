@@ -1,23 +1,33 @@
-# Governed 7.9
+# Governed Agent System 7.9
 
-> **風險警告**：verify PASS 只證明格式與封印完整，不證明業務內容正確。包內 ROOT 可偽造，必須把 ROOT 雜湊留存到包外。一頁簡介見 [OVERVIEW.md](OVERVIEW.md)。
+**AI agent governance, delivery verification, blind review, and audit trails.**
 
+> **Risk warning:** A `verify PASS` only proves that formats and hash seals are intact. It does **not** prove that the content is correct. The in-package `ROOT` hash can be forged; keep a copy of the ROOT hash outside the package as your trust anchor. See the one-page [OVERVIEW.md](OVERVIEW.md). 中文版：[README.zh.md](README.zh.md) · [OVERVIEW.zh.md](OVERVIEW.zh.md)
 
-這是一套給 AI 助手使用的交付治理系統，來自大刪減前的 7.9 版本。**7.9 是版本號，不是評分。**
+This is a delivery-governance system for AI assistants, taken from version 7.9 before a major reduction. **7.9 is a version number, not a score.**
 
-它要解決的問題：AI 容易把「記錄了、批准了、形式通過了」當成真的完成。這套方法要求實質交付先登記、交齊原文和證據、由獨立審查者盲檢、缺陷認改後才簽收；分不出就不簽，沉默不是通過。
+The problem it addresses: AI assistants easily treat "recorded, approved, formally passed" as actually done. This system requires substantive deliveries to be registered first, submitted with full originals and evidence, blind-reviewed by an independent reviewer, and signed off only after defects are acknowledged and fixed. If you cannot tell, do not sign; silence is not approval.
 
-## 結構
+## What it provides
 
-- `governed-7.9/`：規則、決策記錄、登記表和工具代碼
-- `governed-7.9/make.py`：封存與檢查入口
-- `governed-7.9/registry-check.py`：登記表檢查
-- `governed-7.9/self-test.py`：自我測試
-- `governed-7.9/DECISIONS.md`：決策歷史（已去個人資料，角色泛化）
+- **Registration before delivery** — work enters the system before it counts as run; unregistered or unreferenced work does not count.
+- **Hash sealing and anchors** — layered manifests separate runtime code, audit documents, and append-only ledgers, aggregated under a top-level ROOT hash.
+- **Blind review** — an independent reviewer checks the full originals, not summaries; missing pieces are refused, not judged.
+- **Signing rules** — only the owner, a downstream user, or objective fact can sign a PASS; external review checks logic only.
+- **Exit-code contracts** — distinct codes for violations, missing files, tampering, and insufficient samples, so scripts and CI can react precisely.
+- **Meta-governance** — decision records, errata, documentation-drift and orphan-file checks govern the tool's own iteration.
 
-## 怎樣運行
+## Repository layout
 
-需要 Python 3。在 `governed-7.9/` 目錄內：
+- `governed-7.9/` — rules, decision records, registries, and tooling code
+- `governed-7.9/make.py` — sealing and verification entry point
+- `governed-7.9/registry-check.py` — registry checks
+- `governed-7.9/self-test.py` — self-tests
+- `governed-7.9/DECISIONS.md` — decision history (personal data removed, roles generalized)
+
+## Getting started
+
+Requires Python 3. From inside `governed-7.9/`:
 
 ```bash
 python3 self-test.py
@@ -25,12 +35,17 @@ python3 registry-check.py
 python3 make.py --help
 ```
 
-實際子命令以各工具 `--help` 和 `toolkit/VERIFY.md` 為準。
+For the actual subcommands, see each tool's `--help` and `toolkit/VERIFY.md`.
 
-## 已知限制
+## Known limitations
 
-- 這是實驗性草稿，不是成熟框架；真交付樣本仍少，判效未完成。
-- 歷史 hash、commit 和個人工作記錄已泛化或移除，因此原封存錨點不能在本草稿復算；首次使用應重新建立自己的登記表和錨點。
-- 簽名檢查只認文字格式，攔不住自審；獨立審查仍靠流程和人守。
-- 部分機制只有記錄、未落碼，見 `DECISIONS.md` 與 `TODO.md`。
-- 授權未定，見 `LICENSE` 草稿說明；未選授權前不要當作已授權發布。
+- Experimental, not a mature framework; real delivery samples are still few and effectiveness is unproven.
+- Historical hashes, commits, and personal work records were generalized or removed for publication, so the original seal anchors cannot be recomputed from this package. On first use, create your own registry and anchors.
+- Signature checks only verify text format; they cannot stop self-review. Independent review still depends on process and people.
+- Some mechanisms are recorded but not yet implemented in code; see `DECISIONS.md` and `TODO.md`.
+- Requires a full git repository and a Linux environment; shallow clones, missing git history, or Windows will need adaptation.
+- Verification is after the fact: it detects bad commits, it does not prevent them. A tampered generator (`make.py`) defeats the seals.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

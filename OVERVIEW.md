@@ -1,22 +1,29 @@
-# 一頁簡介
+# One-Page Overview
 
-## 這是什麼
-一套給 AI 助手使用的交付治理工具鏈：實質交付先登記、交齊原文和證據、獨立盲檢、缺陷認改後才簽收。它讓人工審查可復現、可追溯、留下機器可核驗痕跡。
+中文版：[OVERVIEW.zh.md](OVERVIEW.zh.md) · Back to [README.md](README.md)
 
-## 能做什麼
-- 證明檔案位元組與封印一致，記錄沒有被靜默改寫
-- 攔截格式錯誤、缺件、歷史債務被繞過
-- 用退出碼區分違規、缺檔、篡改、樣本不足，方便自動化
-- 記錄裁決、勘誤和文檔漂移，治理工具自身的迭代
+## What this is
 
-## 不能做什麼
-- **verify PASS 不等於業務內容正確**，原始證據造假它查不出
-- 包內 ROOT 可偽造；信任根必須由人把 ROOT 雜湊留存到包外
-- 生成器被篡改時封印防不住；校驗是事後發現，不是事前阻止
-- 需要完整 git 倉庫和 Linux 環境；淺 clone、無 git、Windows 需適配
+A delivery-governance toolchain for AI assistants: substantive work is registered first, submitted with full originals and evidence, blind-reviewed independently, and signed off only after defects are acknowledged and fixed. It makes human review reproducible and traceable, with machine-verifiable audit trails.
 
-## 適合誰
-內部受控環境、人工審查為主、需要第三方可復查痕跡的團隊。不適合當通用 SDK 直接分發給普通用戶，也不替代人的實質判斷。
+## What it can do
 
-## 版本
-7.9 是版本號，不是評分。這是大刪減前版本；維護者現行版本已精簡。
+- Prove that file bytes match their hash seals and that records were not silently rewritten
+- Catch format errors, missing pieces, and attempts to bypass historical debt
+- Distinguish violations, missing files, tampering, and insufficient samples through exit codes, for automation and CI
+- Record decisions, errata, and documentation drift, governing the tool's own iteration
+
+## What it cannot do
+
+- **`verify PASS` does not mean the content is correct** — forged source evidence is beyond its reach
+- The in-package ROOT hash can be forged; a human must keep the ROOT hash outside the package as the trust anchor
+- Seals do not survive a tampered generator; verification detects problems after the fact, it does not prevent them
+- Needs a full git repository and Linux; shallow clones, no git, or Windows require adaptation
+
+## Who it is for
+
+Teams in controlled internal environments where human review leads and third parties must be able to re-check the trail. It is not a general-purpose SDK for end users, and it does not replace substantive human judgement.
+
+## Version
+
+7.9 is a version number, not a score. This is the edition from before a major reduction; the maintainer's current version is slimmer.
