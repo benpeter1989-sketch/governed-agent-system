@@ -4,7 +4,7 @@
 
 ## What this is
 
-A delivery-governance toolchain for AI assistants: substantive work is registered first, submitted with full originals and evidence, blind-reviewed independently, and signed off only after defects are acknowledged and fixed. It makes human review reproducible and traceable, with machine-verifiable audit trails.
+A delivery-governance toolchain for work that must be checkable afterwards: substantive work is registered first, submitted with full originals and evidence, blind-reviewed independently, and signed off only after defects are acknowledged and fixed. It makes human review reproducible and traceable, with machine-verifiable audit trails.
 
 ## What it can do
 

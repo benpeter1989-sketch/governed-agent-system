@@ -1,12 +1,23 @@
 # Governed Agent System 8.0
 
-**AI agent governance, delivery verification, blind review, and audit trails.**
+**Delivery governance, blind review, and audit trails for work that must be checkable afterwards.**
 
 > **Risk warning:** A `verify PASS` only proves that formats and hash seals are intact. It does **not** prove that the content is correct. The in-package `ROOT` hash can be forged; keep a copy of the ROOT hash outside the package as your trust anchor. See the one-page [OVERVIEW.md](OVERVIEW.md). 中文版：[README.zh.md](README.zh.md) · [OVERVIEW.zh.md](OVERVIEW.zh.md)
 
-This is a delivery-governance system for AI assistants. Version 8.0 is the slimmed successor of 7.9 after a major reduction; it inherits the registry, judge window, and anchors without resetting them. **8.0 is a version number, not a score.**
+This is a delivery-governance system: registration, evidence, blind review, and signing rules for work whose results must remain auditable. Version 8.0 is the slimmed successor of 7.9 after a major reduction; it inherits the registry, judge window, and anchors without resetting them. **8.0 is a version number, not a score.**
 
-The problem it addresses: AI assistants easily treat "recorded, approved, formally passed" as actually done. This system requires substantive deliveries to be registered first, submitted with full originals and evidence, blind-reviewed by an independent reviewer, and signed off only after defects are acknowledged and fixed. If you cannot tell, do not sign; silence is not approval.
+The problem it addresses: "recorded, approved, formally passed" is easily treated as actually done. This system requires substantive deliveries to be registered first, submitted with full originals and evidence, blind-reviewed by an independent reviewer, and signed off only after defects are acknowledged and fixed. If you cannot tell, do not sign; silence is not approval.
+
+## When to use it
+
+- **Model experiments and evaluation packages** — keep samples, results, and review evidence so findings can be re-checked and recomputed later.
+- **Audit and internal-compliance deliveries** — leave an audit trail and signing record that cannot be quietly erased.
+- **Long-running comparisons and A/B tests** — accumulate precedents, and keep historical verdicts when tools are upgraded.
+- **Producer/reviewer separation** — stop the side that produced a result from signing its own pass.
+- **Formal packaged deliveries** — machine-check evidence format, hash binding, and registry completeness; humans judge the content itself.
+- **Risk-sensitive technical decisions and defect precedents** — register known debt, deadlines, and exemption rules.
+
+Conversely, rapid prototypes, everyday development, and small experiments that need no after-the-fact audit generally do not need it.
 
 ## What it provides
 
