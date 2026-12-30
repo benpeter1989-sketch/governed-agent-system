@@ -1,10 +1,10 @@
-# Governed Agent System 7.9
+# Governed Agent System 8.0
 
 **AI agent governance, delivery verification, blind review, and audit trails.**
 
 > **Risk warning:** A `verify PASS` only proves that formats and hash seals are intact. It does **not** prove that the content is correct. The in-package `ROOT` hash can be forged; keep a copy of the ROOT hash outside the package as your trust anchor. See the one-page [OVERVIEW.md](OVERVIEW.md). 中文版：[README.zh.md](README.zh.md) · [OVERVIEW.zh.md](OVERVIEW.zh.md)
 
-This is a delivery-governance system for AI assistants, taken from version 7.9 before a major reduction. **7.9 is a version number, not a score.**
+This is a delivery-governance system for AI assistants. Version 8.0 is the slimmed successor of 7.9 after a major reduction; it inherits the registry, judge window, and anchors without resetting them. **8.0 is a version number, not a score.**
 
 The problem it addresses: AI assistants easily treat "recorded, approved, formally passed" as actually done. This system requires substantive deliveries to be registered first, submitted with full originals and evidence, blind-reviewed by an independent reviewer, and signed off only after defects are acknowledged and fixed. If you cannot tell, do not sign; silence is not approval.
 
@@ -19,15 +19,15 @@ The problem it addresses: AI assistants easily treat "recorded, approved, formal
 
 ## Repository layout
 
-- `governed-7.9/` — rules, decision records, registries, and tooling code
-- `governed-7.9/make.py` — sealing and verification entry point
-- `governed-7.9/registry-check.py` — registry checks
-- `governed-7.9/self-test.py` — self-tests
-- `governed-7.9/DECISIONS.md` — decision history (personal data removed, roles generalized)
+- `governed-8.0/` — rules, decision records, registries, and tooling code
+- `governed-8.0/make.py` — sealing and verification entry point
+- `governed-8.0/registry-check.py` — registry checks
+- `governed-8.0/self-test.py` — self-tests
+- `governed-8.0/DECISIONS.md` — decision history (personal data removed, roles generalized)
 
 ## Getting started
 
-Requires Python 3. From inside `governed-7.9/`:
+Requires Python 3. From inside `governed-8.0/`:
 
 ```bash
 python3 bootstrap.py   # first run: rebuild hash seals, copy the printed ROOT hash outside the package

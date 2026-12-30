@@ -1,0 +1,9 @@
+TEST source data 2026-12-28
+alpha 12
+beta 9
+gamma 14
+delta 7
+epsilon 11
+zeta 6
+eta 13
+theta 8

@@ -1,0 +1,4 @@
+#!/bin/sh
+root=$(git show :ROOT.sha256 | sha256sum | cut -d" " -f1)
+grep -q "Anchor-Root-Sha256: $root" "$1" || { echo missing trailer; exit 1; }
+grep -Eq "^(Reviewed-by: .+scope-covered=.+scope-not-covered=.+hash=[0-9a-f]{64}|Acceptance-by: owner scope-covered=.+scope-not-covered=.+hash=[0-9a-f]{64})" "$1" || { echo missing scope signature; exit 1; }

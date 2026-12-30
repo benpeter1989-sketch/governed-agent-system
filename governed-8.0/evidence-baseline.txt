@@ -1,0 +1,2 @@
+# 具名清單（8.0，配額制已廢）：每行一個 sample，遺失對象須具名+期限，滾動佔用不允許
+sample5 deadline-2027-01-04 evidence-lost-unresolved-responsibility

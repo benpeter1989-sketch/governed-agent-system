@@ -26,4 +26,4 @@ Teams in controlled internal environments where human review leads and third par
 
 ## Version
 
-7.9 is a version number, not a score. This is the edition from before a major reduction; the maintainer's current version is slimmer.
+8.0 is a version number, not a score. It is the slimmed successor of 7.9 after a major reduction, inheriting the registry, judge window, and anchors without resetting them.
